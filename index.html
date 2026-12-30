@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>新的一年，換個手氣｜tippy 五行測驗</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="填生日，看你今年戴什麼顏色。木、火、土、金、水，五種顏色對應五種好運。">
+<meta property="og:title" content="新的一年，換個手氣｜tippy 五行測驗">
+<meta property="og:description" content="填生日，看你今年戴什麼顏色。">
+<meta property="og:image" content="https://lucky.tippy.com.tw/hand-fire.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3b1216;--wine:#7a0f1c;--paper:#fff6f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Noto Sans TC',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:auto;background:var(--paper)}
+h1,h2,.s{font-family:'Noto Serif TC',serif;font-weight:900;line-height:1.2;margin:0}
+p{margin:0;text-wrap:pretty}h1,h2{text-wrap:balance}[hidden]{display:none!important}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:28px;background:var(--wine);color:var(--paper);font:700 17px 'Noto Sans TC',sans-serif;text-decoration:none;cursor:pointer}
+.t{min-height:44px;border:0;background:none;color:inherit;font:500 15px 'Noto Sans TC',sans-serif;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #b3202a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#home{min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+#home .bar{background:#fff;position:relative;z-index:2}.bar a{color:inherit;text-decoration:none;font-size:14px;padding:12px 0}
+.hand{flex:1 1 0;min-height:270px;display:flex}
+.f{flex:1;border-radius:0 0 99px 99px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 9px;animation:drop .9s cubic-bezier(.2,.9,.25,1) both}
+.f .s{font-size:40px;line-height:1}.f img{width:80%;filter:drop-shadow(0 6px 10px #0006)}
+@keyframes drop{from{transform:translateY(-102%)}}
+.intro{padding:18px 22px 18px;display:grid;gap:12px}.intro h1{font-size:clamp(38px,11.4vw,48px);line-height:1.16}
+</style>
+<section id="home">
+<div class="bar"><img src="logo.png" alt="tippy" height="27"><a href="https://www.tippy.com.tw/">官網</a></div>
+<div class="hand" id="hand"></div>
+<div class="intro"><h1>新的一年，<br>換個手氣。</h1><p>填生日，看你今年戴什麼顏色。</p><button class="b" id="start">測我的顏色</button><p class="note" style="text-align:center">10 分鐘戴好・免預約・可重複使用</p></div>
+</section>
+
+<style>
+#quiz{min-height:100svh;padding:0 22px 26px;display:flex;flex-direction:column}#quiz .bar{padding:0}
+#quiz h1{font-size:40px;margin:28px 0 18px}#quiz h2{font-size:26px;margin:44px 0 16px}
+.dob{display:flex;gap:12px}.dob label{flex:1;font-size:14px}.dob label:first-child{flex:1.5}
+.dob input{display:block;width:100%;height:60px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:900 34px 'Noto Serif TC',serif;padding:0}
+.dob input::placeholder{color:#b98f88}
+.w{display:flex;gap:6px;margin:0 -8px}.w label{position:relative;flex:1;height:220px}
+.w input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.w span{pointer-events:none;height:100%;border-radius:40px;padding:12px 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#fbe3d9;font-weight:700;font-size:14px;transition:.25s}
+.w img{width:84%;height:94px;object-fit:contain;filter:drop-shadow(0 5px 8px #0005)}
+.w input:checked+span{background:var(--c);color:var(--k)}.w input:focus-visible+span{outline:3px solid #b3202a;outline-offset:2px}
+#err{min-height:24px;margin:14px 0;font-size:15px;color:#a3121f}.note{font-size:13px;color:#6d4744}
+</style>
+<section id="quiz" hidden>
+<div class="bar"><button class="t" id="back">返回</button><img src="logo.png" alt="tippy" height="23"></div>
+<form id="form" novalidate style="flex:1;display:flex;flex-direction:column">
+<h1>你哪天生的？</h1>
+<div class="dob"><label>西元年<input id="yy" inputmode="numeric" maxlength="4" placeholder="1995" autocomplete="off"></label><label>月<input id="mm" inputmode="numeric" maxlength="2" placeholder="8" autocomplete="off"></label><label>日<input id="dd" inputmode="numeric" maxlength="2" placeholder="16" autocomplete="off"></label></div>
+<h2>今年想求什麼好運？</h2>
+<div class="w" id="wish"></div>
+<p id="err" role="status"></p>
+<button class="b" style="margin-top:auto">看結果</button>
+<p class="note" style="margin-top:14px;text-align:center">生日只在你的手機裡計算，不會傳出去。</p>
+</form>
+</section>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;max-height:900px;overflow:hidden}
+.top{position:absolute;inset:20px 22px auto;display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.big{position:absolute;left:1vw;top:52px;font-size:min(97vw,465px);line-height:1}
+.hero>img{position:absolute;right:5%;top:min(80vw,36svh);max-width:53vw;max-height:39svh;transform:rotate(9deg);filter:drop-shadow(0 22px 28px #0007)}
+.say{position:absolute;inset:auto 22px 28px}.say h1{font-size:clamp(42px,12.8vw,56px)}.say p{margin-top:10px;font-size:18px;font-weight:500}
+.photo{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.buy{padding:24px 22px 30px;display:grid;gap:18px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.row h2{font-size:24px}.row b{font-size:18px;white-space:nowrap}
+.sec{padding:34px 22px 36px}.sec h2{font-size:27px;margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.g a{color:inherit;text-decoration:none;display:block;font-size:15px;line-height:1.45}.g img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:8px}.g b{display:block;font-size:15px}
+.g .all{aspect-ratio:1;border-radius:18px;display:flex;align-items:flex-end;padding:16px;font:900 21px/1.35 'Noto Serif TC',serif}
+.tabs{display:flex;gap:6px;margin:0 -8px 24px}.tabs button{flex:1;height:148px;border:0;border-radius:40px;background:#fff3;color:inherit;font:700 14px 'Noto Sans TC',sans-serif;padding:9px 0 15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer}
+.tabs img{width:78%;height:74px;object-fit:contain;filter:drop-shadow(0 4px 7px #0006)}.tabs [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#fate{transition:background .35s,color .35s;scroll-margin-top:0}.line{border:2px solid currentColor;background:none;color:inherit}
+.end{padding:26px 22px 36px;display:grid;gap:12px}
+#pop{position:fixed;inset:0;z-index:9;background:#1d080af2;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+#pop img{max-height:74svh;max-width:100%;border-radius:10px;-webkit-touch-callout:default}
+</style>
+<section id="result" hidden></section>
+
+<style>
+.sec h2+p{margin:-6px 0 22px}
+.five a,.five div{display:block}.el{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:18px;padding:18px 22px;color:var(--k);background:var(--c)}
+.el img{width:66px;justify-self:center;filter:drop-shadow(0 6px 10px #0006)}.el .s{font-size:22px}.el p+p{font-size:15px;margin-top:3px}.ask{display:flex;gap:14px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:24px;background:var(--c);color:var(--k)}.ask .s{font-size:21px;margin:0}.ask p{margin:0;font-size:15px;line-height:1.5}.ask img{width:44px;filter:drop-shadow(0 4px 7px #0006)}
+em{font-style:normal;width:2.1em;line-height:1.35;text-align:center;font-size:15px}.why .ask p{margin:0}.why{padding:36px 22px 34px}.why h2{font-size:29px}.why p{margin-top:12px;font-size:17px;line-height:1.75}
+.sw{display:flex;gap:14px;margin:24px 0 0}.sw div{flex:1;font-size:14px;text-align:center;line-height:1.4}.sw i{display:block;height:104px;border-radius:44px;margin-bottom:8px;box-shadow:inset 9px 10px 14px #ffffff40,inset -8px -10px 16px #00000030}
+.feat{background:var(--wine);color:var(--paper)}.feat .sec{padding-bottom:8px}.feat h2{font-size:33px}
+.facts{padding:0 22px 34px;margin:0;list-style:none}.facts li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline;padding:15px 0;border-top:1px solid #ffffff40}.facts .s{font-size:25px}.facts li>span:last-child{font-size:15px}
+.duo{display:grid;gap:12px;padding:12px}.duo a{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:14px;align-items:center;border-radius:28px;padding:22px 20px;text-decoration:none;color:var(--ink);background:#fbe3d9}.duo .s{font-size:23px}.duo p{font-size:15px;margin:6px 0 10px}.duo b{text-decoration:underline;text-underline-offset:4px}.duo img{width:116px;height:132px;object-fit:cover;border-radius:58px}
+details{border-top:1px solid #3b121640}details:last-of-type{border-bottom:1px solid #3b121640}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:60px;padding:14px 0;font-weight:700;line-height:1.5}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}details[open] summary::after{content:"–"}details p{padding:0 30px 20px 0;font-size:15px;line-height:1.75}
+.lin{background:#fbe3d9}footer{padding:30px 22px 44px;display:grid;gap:14px}footer nav{display:flex;flex-wrap:wrap;gap:0 22px}footer a{color:inherit;padding:12px 0;font-size:15px}
+</style>
+<section id="info">
+<div id="five">
+<div class="sec" style="padding-bottom:6px"><h2>五種顏色，五種好運</h2><p>生日那天屬哪個元素，傳統上叫做「日主」。每個元素有自己的顏色，也對應一個新年願望。</p></div>
+<div id="els"></div>
+<div style="padding:26px 22px 34px"><button class="b" id="start2">看我是哪一個</button></div>
+</div>
+<div class="feat">
+<div class="sec"><h2>不用約，<br>十分鐘就換好。</h2><p>手工做的穿戴甲，上班一副、約會一副，想換就換。</p></div>
+<ul class="facts"><li><span class="s">10 分鐘</span><span>出門前坐下來，十根手指一次戴好。</span></li><li><span class="s">免預約</span><span>半夜想換也可以，不用等設計師有空。</span></li><li><span class="s">可重複</span><span>照步驟卸下來收好，下次還能再戴。</span></li></ul>
+<img class="photo" src="hand-wood.jpg" alt="戴著薄荷綠貓眼穿戴甲的雙手" loading="lazy">
+</div>
+<div class="duo">
+<a href="https://tryon.tippy.com.tw/" target="_blank" rel="noopener"><div><p class="s" style="margin:0">先用 AI 戴戴看</p><p>拍一張手背上傳，就能看到戴在自己手上的樣子。測試期間每人可免費試 3 次。</p><b>去試戴</b></div><img src="p-chess.jpg" alt="" loading="lazy"></a>
+<a href="https://www.tippy.com.tw/pages/size" target="_blank" rel="noopener"><div><p class="s" style="margin:0">第一次買，<br>先量尺寸</p><p>用軟尺量每根指甲最寬的地方，對照 XS 到 L 的尺寸表，大約 3 分鐘。</p><b>看怎麼量</b></div><img src="p-roseheart.jpg" alt="" loading="lazy"></a>
+</div>
+<div class="sec"><h2>買之前，你可能想問</h2>
+<details><summary>測驗結果是怎麼算的？</summary><p>用你的國曆生日，照傳統六十甲子推出那一天的天干，再對應到木、火、土、金、水。這裡沒有算出生時辰和完整八字，所以不會說你缺什麼，也不預測運勢。願望色是你自己選的。</p></details>
+<details><summary>一定要買自己的五行色嗎？</summary><p>不用。五行是幫你縮小選擇的靈感。喜歡別的顏色就選別的，也可以自己的顏色一副、願望的顏色一副，輪著戴。</p></details>
+<details><summary>第一次買，尺寸怎麼選？</summary><p>先用軟尺量每根指甲最寬處，再對照尺寸表。每款有哪些尺寸，以官網商品頁為準。</p></details>
+<details><summary>一副可以戴多久？</summary><p>果凍膠大約 3 到 5 天；固態膠照燈後通常可以戴 7 天以上，會因為黏法和用手習慣有差。照步驟卸除，甲片有機會再戴。</p></details>
+</div>
+<div class="sec lin"><h2>還沒決定要哪一款？</h2><p>加 tippy 官方 LINE，可以問尺寸，也看得到好友優惠和新品。</p><a class="b" href="https://lin.ee/kku3x0U" target="_blank" rel="noopener">加 LINE 看優惠</a><p class="note" style="margin-top:12px">優惠內容以官方 LINE 公告為準。</p></div>
+<footer><img src="logo.png" alt="tippy" height="27"><nav><a href="https://www.tippy.com.tw/">官網</a><a href="https://www.tippy.com.tw/pages/size">尺寸指南</a><a href="https://tryon.tippy.com.tw/">AI 試戴</a></nav><p class="note">五行與色彩是民俗文化和選色靈感，不代表實際運勢、財務或健康效果。價格與可買尺寸以官網為準。</p></footer>
+</section>
+</main>
+<div id="pop" role="dialog" aria-label="限動圖" hidden><p id="tip"></p><img id="card" alt="你的五行結果限動圖"><button class="t" id="shut">關閉</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),T='https://www.tippy.com.tw/products/';
+const E={
+wood:{ch:'木',name:'薄荷月光',line:'新的事，你總是先動手的那個。',bg:'#1f4a3c',ink:'#eef7ea',product:'神秘貓眼｜薄荷',price:590,url:T+'cats-eye-mint',wish:'事業突破',luck:'迎接新挑戰，遇到新機會',len:70},
+fire:{ch:'火',name:'酒紅鎏金',line:'你一進門，大家就知道人到齊了。',bg:'#b3202a',ink:'#fff1e6',product:'微醺勃艮第',price:650,url:T+encodeURIComponent('微醺勃艮第'),wish:'桃花人緣',luck:'戀愛、人際與魅力',len:90},
+earth:{ch:'土',name:'焦糖琥珀',line:'朋友有事，第一個都打給你。',bg:'#4d2616',ink:'#ffe9d2',product:'焦糖琥珀',price:690,url:T+'caramel',wish:'財運安穩',luck:'財務順利、生活穩定',len:100},
+metal:{ch:'金',name:'碎星珍珠',line:'話不多，但決定得很快。',bg:'#dccbb8',ink:'#3a261e',btn:'#6b4a38',product:'神秘貓眼｜Cloud Dancer',price:650,url:T+'cloud-dancer',wish:'自信勇氣',luck:'敢開口，也敢行動',len:91},
+water:{ch:'水',name:'霧藍夜色',line:'看起來很安靜，其實什麼都有注意到。',bg:'#26375c',ink:'#eaf0fb',product:'神秘貓眼｜霧藍',price:510,url:T+'cats-eye-misty-blue',wish:'平靜自在',luck:'放下壓力，好好放鬆',len:76}};
+const X={"wood": ["成長與新機會", "像春天剛冒出來的新芽。木的人喜歡試新東西，事情還沒完全想好，手已經先動了。", "一抹清新的綠，很適合換工作、開新計畫，或只是想重新整理自己的時候。", [["薄荷綠", "#a9d3bd"], ["鼠尾草綠", "#8ea58a"], ["森林綠", "#1f4a3c"]]], "fire": ["熱情與魅力", "火是會被看見的。聚會有你就熱鬧起來，喜歡什麼也藏不太住。", "溫暖的紅色系，留給約會、聚會，還有每個值得慶祝的晚上。", [["玫瑰紅", "#cf8a94"], ["莓果紅", "#a34a5e"], ["酒紅", "#6d2033"]]], "earth": ["穩定與豐盛", "土是大家靠著的那一個。不急著表現，但答應的事都會做到。", "奶茶、焦糖這些大地色耐看又好搭，忙的時候低頭看一眼，也會覺得踏實。", [["奶茶色", "#d8bca8"], ["焦糖棕", "#a4704f"], ["琥珀色", "#b78a47"]]], "metal": ["自信與果斷", "金是乾淨俐落的。你知道自己要什麼，也知道什麼可以不要。", "從純淨的白到細細的金屬光，開會、面試、上台那天戴，手一伸出來就很有精神。", [["珍珠白", "#f3eee6"], ["香檳金", "#d9bf92"], ["銀灰色", "#a9adb0"]]], "water": ["智慧與從容", "水看起來安靜，其實都想過了。你習慣先聽、先看，再決定怎麼走。", "霧藍到墨色，適合行程很滿的日子，在手上留一點自己的空間。", [["霧藍色", "#8fa3c4"], ["深海藍", "#26375c"], ["墨色", "#23242b"]]]};
+const U='https://www.tippy.com.tw/pages/five-elements-luck-nails';
+const M={
+wood:[['森林兔',630,'bunny','bunny-in-forest'],['微笑雛菊｜假日',770,'daisy','handmade-press-on-nails-smiling-daisy-holiday'],['碎鑽｜銀霧',890,'mist','crushed-diamond-silver-mist']],
+fire:[['神秘貓眼｜霧玫瑰',590,'rose','cats-eye-mist-rose'],['秋日 Café｜軟栗子',890,'chestnut','autumncafe-chestnut'],['玫瑰心',620,'roseheart','handmade-press-on-nails-rose-heart-short'],['神秘貓眼｜酒紅',510,'burgundy','cats-eye-burgundy']],
+earth:[['神秘貓眼｜摩卡慕斯',590,'mocha','handmade-press-on-nails-cats-eye-mocha-mousse'],['秋日 Café｜奶焙茶',890,'milktea','autumncafe-milktea'],['雲朵朵｜榛果可可',690,'hazelnut','clou-hazelnut-cocoa'],['貓咪棋盤',670,'chess','kitty-chessboard'],['想你熊聯名｜奶油色日常',750,'bear','shiny-bear-collab-creamy-everyday']],
+metal:[['神秘貓眼｜流光',590,'flow','cats-eye-flowing-light'],['雲朵朵｜雲舞白',750,'cloudwhite','clouddance-white'],['碎鑽｜璀璨',890,'sparkle','crushed-diamon-sparkling'],['蜜糖金箔',670,'honey','pressonnail-honey-gold'],['柔金緞帶',590,'ribbon','golden-ribbon']],
+water:[['雲朵朵｜燕尾藍',740,'swallow','swallow'],['神秘貓眼｜藍雪',650,'snow','cats-eye-blue-snow'],['午夜蝴蝶',690,'butterfly','midnight-butterfly'],['未來藍',510,'future','future-blue'],['神秘貓眼｜晴天',380,'sunny','handmade-press-on-nails-catseye-sunny-day']]};
+const W={"wood": "想換跑道、學新東西，或把放很久的計畫拿出來做。戴一點綠，提醒自己先動手。", "fire": "想認識新朋友、好好約會，或讓人記得你。紅色系最會幫你開場。", "earth": "想存到錢、把生活過穩一點。大地色不搶戲，但很耐看。", "metal": "想把話說清楚、做決定快一點。乾淨的白和金屬光很有氣勢。", "water": "想慢下來、睡好一點，留時間給自己。藍色系看著就會安靜。"};
+const card=(n,p,img,url)=>`<a href="${url}" target="_blank" rel="noopener"><img src="${img}" alt="${n}" loading="lazy">${n}<b>NT$${p}</b></a>`;
+const cards=(k,main,max=9)=>{const e=E[k],a=[...(main?[card(e.product,e.price,`hand-${k}.jpg`,e.url)]:[]),...M[k].map(m=>card(m[0],m[1],`p-${m[2]}.jpg`,T+m[3]))].slice(0,max);
+if(a.length%2)a.push(`<a class="all" style="background:${main?'var(--paper)':e.bg};color:${main?'var(--ink)':e.ink}" href="${U}" target="_blank" rel="noopener">到官網看<br>五行全系列</a>`);return a.join('')};
+const K=Object.keys(E);let scr='home',el='fire';
+$('hand').innerHTML=K.map((k,i)=>`<div class="f" style="height:${E[k].len}%;background:${E[k].bg};color:${E[k].ink};animation-delay:${i*.08}s"><span class="s">${E[k].ch}</span><img src="nail-${k}.webp" alt="${E[k].name}甲片"></div>`).join('');
+$('wish').innerHTML=K.map(k=>`<label style="--c:${E[k].bg};--k:${E[k].ink}"><input type="radio" name="wish" id="w-${k}" value="${k}"><span><img src="nail-${k}.webp" alt=""><em>${E[k].wish}</em></span></label>`).join('');
+$('els').innerHTML=K.map(k=>`<div class="el" style="--c:${E[k].bg};--k:${E[k].ink}"><img src="nail-${k}.webp" alt="" loading="lazy"><div><p class="s">${E[k].ch}，求${E[k].wish}</p><p>${E[k].luck}</p><p>${X[k][3].map(c=>c[0]).join('、')}</p></div></div>`).join('');
+const wishOf=()=>document.querySelector('[name=wish]:checked')?.value;
+const show=s=>{scr=s;for(const i of['home','quiz','result'])$(i).hidden=i!==s;$('info').hidden=s==='quiz';$('five').hidden=s!=='home';scrollTo(0,0)};
+const stem=(y,m,d)=>(Math.round(Date.UTC(y,m-1,d)/864e5)+2440588+9)%10;
+const run=()=>{
+const y=+$('yy').value,m=+$('mm').value,d=+$('dd').value,t=new Date(y,m-1,d);
+if(!(y>=1920&&t.getMonth()===m-1&&t.getDate()===d&&t<=new Date()))return $('err').textContent='生日好像不對，再看一下。';
+const wk=wishOf();if(!wk)return $('err').textContent='選一個今年想求的好運。';
+$('err').textContent='';document.activeElement?.blur();
+const s=stem(y,m,d);el=K[s>>1];const e=E[el];
+$('result').innerHTML=`<div class="hero" style="background:${e.bg};color:${e.ink}"><div class="top"><span>你是${'甲乙丙丁戊己庚辛壬癸'[s]}${e.ch}</span><span>${y}.${m}.${d}</span></div><div class="big s" aria-hidden="true">${e.ch}</div><img src="nail-${el}.webp" alt="${e.product}的甲片特寫"><div class="say"><h1>${e.name}</h1><p>${e.line}</p></div></div>
+<div class="why"><h2>${e.ch}，${X[el][0]}</h2><p>${X[el][1]}</p><p>${X[el][2]}</p><div class="sw">${X[el][3].map(c=>`<div><i style="background:${c[1]}"></i>${c[0]}</div>`).join('')}</div><div class="ask" style="--c:${e.bg};--k:${e.ink}"><img src="nail-${el}.webp" alt=""><div><p class="s">戴${e.ch}的顏色，求${e.wish}</p><p>${e.luck}</p></div></div><p class="note" style="font-size:14px">你生日那天的天干是「${'甲乙丙丁戊己庚辛壬癸'[s]}」，在傳統五行裡屬${e.ch}。</p></div>
+<img class="photo" src="hand-${el}.jpg" alt="${e.product}上手照">
+<div class="buy"><div class="row"><h2>${e.product}</h2><b>NT$${e.price}</b></div><a class="b" style="background:${e.btn||e.bg}" href="${e.url}" target="_blank" rel="noopener">選尺寸</a><button class="b line" id="other">看其他運勢的款式</button></div>
+<div class="sec" style="padding-top:8px"><h2>${e.ch}系還有這些</h2><div class="g">${cards(el)}</div></div>
+<div class="sec" id="fate"></div>
+<div class="end"><button class="b" id="save" style="background:var(--ink)">做成限動圖</button><button class="t" id="again" style="text-decoration:underline">幫朋友測</button></div>`;
+fate(wk);$('other').onclick=()=>$('fate').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('save').onclick=story;$('again').onclick=()=>{$('form').reset();show('quiz')};show('result')};
+const fate=(k,open)=>{const f=$('fate'),w=E[k],n=M[k].length+1,own=k===el;f.style.background=k==='metal'?'#6b4a38':w.bg;f.style.color='#fff6f1';
+f.innerHTML=`<h2>今年求${w.wish}</h2><div class="tabs">${K.map(i=>`<button aria-pressed="${i===k}" data-k="${i}"><img src="nail-${i}.webp" alt=""><em>${E[i].wish}</em></button>`).join('')}</div><p style="margin:-8px 0 20px">${W[k]}</p>${own?`<p style="margin:-8px 0 20px">剛好就是你的${w.ch}系。想換別的，點上面看看。</p>`:''}<div class="g">${cards(k,1,open?9:4)}</div>${!open&&n>4?`<button class="b line" id="more" style="margin-top:24px">再看 ${n-4} 款</button>`:''}`;
+f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.k;$('w-'+v).checked=true;fate(v);f.querySelector(`[data-k=${v}]`).focus({preventScroll:true})});
+if($('more'))$('more').onclick=()=>fate(k,1)};
+const pic=async u=>{const i=new Image();i.src=URL.createObjectURL(await(await fetch(u)).blob());await i.decode();return i};
+const story=async()=>{
+const e=E[el];$('pop').hidden=false;$('card').hidden=true;$('tip').textContent='正在做圖…';
+try{
+const txt=`${e.ch}我是。`;await Promise.all([document.fonts.load("900 100px 'Noto Serif TC'",txt),document.fonts.load("700 46px 'Noto Sans TC'",'今年戴求換你測手氣'+e.name+e.wish)]);
+const[n,l]=await Promise.all([pic(`nail-${el}.webp`),pic('logo.png')]);
+const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+x.fillStyle=e.bg;x.fillRect(0,0,1080,1920);x.fillStyle=e.ink;x.textBaseline='alphabetic';
+x.font="900 900px 'Noto Serif TC',serif";x.fillText(e.ch,56,1022);
+const w=470,h=w*n.height/n.width;x.save();x.translate(781,1590-h/2);x.rotate(9*Math.PI/180);x.shadowColor='#0007';x.shadowBlur=90;x.shadowOffsetY=50;x.drawImage(n,-w/2,-h/2,w,h);x.restore();
+x.font="900 104px 'Noto Serif TC',serif";x.fillText(`我是${e.ch}。`,64,1580);x.font="700 46px 'Noto Sans TC',sans-serif";x.fillText('今年戴'+e.name,64,1662);x.fillText('求'+e.wish,64,1726);
+x.fillStyle='#fff8f4';x.fillRect(0,1770,1080,150);x.drawImage(l,64,1808,74*l.width/l.height,74);x.fillStyle='#3b1216';x.font="700 36px 'Noto Sans TC',sans-serif";x.textAlign='right';x.fillText('換你測手氣',1016,1858);
+$('card').src=c.toDataURL('image/jpeg',.92);$('card').hidden=false;$('tip').textContent='長按圖片就能存';
+}catch(_){$('tip').textContent='圖沒有做成，關掉再試一次。'}};
+$('start').onclick=$('start2').onclick=()=>show('quiz');$('back').onclick=()=>show('home');$('shut').onclick=()=>$('pop').hidden=true;
+$('form').onsubmit=v=>{v.preventDefault();run()};
+for(const[i,n]of[['yy','mm'],['mm','dd'],['dd']])$(i).oninput=v=>{const b=v.target;b.value=b.value.replace(/\D/g,'');$('err').textContent='';if(n&&b.value.length===b.maxLength)$(n).focus()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({scr,v:['yy','mm','dd'].map(i=>$(i).value),w:wishOf()}));
+const boot=d=>{if(!d?.scr||d.scr==='home')return;['yy','mm','dd'].forEach((i,n)=>$(i).value=d.v?.[n]||'');if(E[d.w])$('w-'+d.w).checked=true;d.scr==='result'?run():show('quiz')};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
